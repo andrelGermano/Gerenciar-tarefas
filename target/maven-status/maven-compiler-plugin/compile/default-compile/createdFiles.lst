@@ -1,0 +1,6 @@
+br\com\esig\tarefas\model\Situacao.class
+br\com\esig\tarefas\model\Tarefa.class
+br\com\esig\tarefas\bean\TarefaBean.class
+br\com\esig\tarefas\model\Prioridade.class
+br\com\esig\tarefas\util\JPAUtil.class
+br\com\esig\tarefas\repository\TarefaRepository.class

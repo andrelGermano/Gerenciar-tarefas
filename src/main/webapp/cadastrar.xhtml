@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<h:head>
+    <title>Cadastrar Tarefa</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .form-box { border: 1px solid #ccc; padding: 20px; max-width: 600px; }
+        .form-box p { margin: 8px 0; }
+        .form-box label { display: inline-block; width: 120px; text-align: right; margin-right: 10px; }
+        .msg-info { color: green; }
+        .msg-error { color: red; }
+    </style>
+</h:head>
+
+<h:body>
+    <h:messages styleClass="msg-info" errorClass="msg-error" showDetail="true"/>
+
+    <h:form>
+        <fieldset class="form-box">
+            <legend>Cadastrar Tarefa</legend>
+
+            <p>
+                <label>Título:</label>
+                <h:inputText value="#{tarefaBean.tarefa.titulo}" required="true"
+                             requiredMessage="Título é obrigatório." size="40"/>
+            </p>
+            <p>
+                <label>Descrição:</label>
+                <h:inputTextarea value="#{tarefaBean.tarefa.descricao}" rows="4" cols="35"/>
+            </p>
+            <p>
+                <label>Responsável:</label>
+                <h:inputText value="#{tarefaBean.tarefa.responsavel}" required="true"
+                             requiredMessage="Responsável é obrigatório." size="30"/>
+
+                <label style="margin-left:10px;">Prioridade:</label>
+                <h:selectOneMenu value="#{tarefaBean.tarefa.prioridade}" required="true"
+                                 requiredMessage="Selecione a prioridade.">
+                    <f:selectItem itemValue="" itemLabel="Selecione"/>
+                    <f:selectItems value="#{tarefaBean.prioridades}" var="p"
+                                   itemValue="#{p}" itemLabel="#{p.descricao}"/>
+                </h:selectOneMenu>
+            </p>
+            <p>
+                <label>Deadline:</label>
+                <h:inputText value="#{tarefaBean.tarefa.deadline}" required="true"
+                             requiredMessage="Deadline é obrigatório.">
+                    <f:convertDateTime pattern="dd/MM/yyyy"/>
+                </h:inputText>
+                <span style="color:gray; font-size:0.85em;"> (dd/mm/aaaa)</span>
+            </p>
+            <p style="margin-top:15px; text-align:center;">
+                <h:commandButton value="Salvar" action="#{tarefaBean.salvar}"/>
+                <h:button value="Cancelar" outcome="listar" style="margin-left:10px;"/>
+            </p>
+        </fieldset>
+    </h:form>
+</h:body>
+</html>
